@@ -15,17 +15,19 @@ A fully functional **FastAPI-based Recipe Management API** featuring authenticat
 ##  Project Structure
 
 ```
-app
-├── __init__.py
-├── config.py
-├── jwt_auth.py
-├── models
-│   └── models.py
-├── password.py
-├── routers
-│   ├── recipes.py
-│   └── users.py
-└── schemas
+recipe_api
+├──app
+|    ├── __init__.py
+|    ├── config.py
+|    ├── jwt_auth.py
+|    ├── models
+|    │   └── models.py
+|    ├── password.py
+|    ├── routers
+|    │   ├── recipes.py
+|    │   └── users.py
+|    └─- schemas
+├── main.py
 ```
 
 ---
@@ -70,33 +72,6 @@ Or set an environment variable:
 
 ```bash
 export DATABASE_URL="postgresql+asyncpg://user:password@localhost/dbname"
-```
-
-### 2. Running Database Migrations (Alembic)
-
-Initialize Alembic:
-
-```bash
-alembic init migrations
-```
-
-Update `env.py` with SQLModel metadata:
-
-```python
-from app.models.models import SQLModel
-target_metadata = SQLModel.metadata
-```
-
-Generate migration:
-
-```bash
-alembic revision --autogenerate -m "Initial migration"
-```
-
-Apply migration:
-
-```bash
-alembic upgrade head
 ```
 
 ---
@@ -152,7 +127,7 @@ Authorization: Bearer <token>
 Run tests using:
 
 ```bash
-pytest -s -v
+pytest -q
 ```
 
 ---
