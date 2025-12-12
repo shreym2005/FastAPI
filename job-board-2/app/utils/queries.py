@@ -4,7 +4,7 @@ from sqlmodel import SQLModel, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 
-async def save(session: AsyncSession, instance: SQLModel) -> SQLModel:
+async def save(session: AsyncSession, instance: SQLModel) :
     """
     Save an instance to the database.
 
@@ -34,7 +34,7 @@ async def get_by_id(
     model: Type[SQLModel],
     object_id: int,
     raise_exception: bool = True,
-) -> SQLModel | None:
+) :
     """
     Retrieve an object by its ID.
 
