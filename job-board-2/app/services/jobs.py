@@ -1,5 +1,5 @@
 from app import models, schemas, utils
-from sqlmodel import select
+from sqlmodel import select,and_
 from sqlmodel.ext.asyncio.session import AsyncSession
 from fastapi import status, HTTPException
 from typing import Optional, List, Union
@@ -10,6 +10,33 @@ class Jobseekers:
     """
     Services for jobseekers including job listings and application management.
     """
+    async def validate_application(
+        self,
+        session: AsyncSession,
+        user_id: int,
+        job_id: int
+    ):
+        
+
+        query = (
+            select(models.Application)
+            .where(
+                and_(
+                    models.Application.user_id == user_id,
+                    models.Application.job_id == job_id
+                )
+            )
+        )
+
+        result = await session.exec(query)
+        existing_application = result.first()
+
+        if existing_application:
+            raise HTTPException(
+                status_code=400,
+                detail="You have already applied for this job."
+            )
+
 
     async def get_jobs_listings(
         self,
@@ -95,6 +122,9 @@ class Jobseekers:
             ApplicationRead: Created application details.
         """
         try:
+            #validates for existing applications
+            await self.validate_application(session, user_id, application_data.job_id)
+            #sets the user id of application creator
             application_data.user_id = user_id
             db_application = models.Application(**application_data.model_dump(exclude_unset=False))
             db_application = await utils.save(session, db_application)
